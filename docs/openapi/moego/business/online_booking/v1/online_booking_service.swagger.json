@@ -308,7 +308,7 @@
         },
         "weight": {
           "$ref": "#/definitions/v1Weight",
-          "description": "Pet's current weight\nUsed for pricing calculations and service planning. This filter accepts only the integer `value` field."
+          "description": "Pet's current weight\nUsed for pricing calculations and service planning.\n`decimalValue` takes precedence over `value`, including when it is zero.\nIf `decimalValue` is omitted or null, `value` is used."
         },
         "staffId": {
           "type": "string",
