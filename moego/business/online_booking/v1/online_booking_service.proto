@@ -202,7 +202,7 @@ message GetBookingAvailabilityRequest {
     string breed = 6;
 
     // Pet's current weight
-    // Used for pricing calculations and service planning.
+    // Used for pricing calculations and service planning. This filter accepts only the integer `value` field.
     moego.common.v1.Weight weight = 7;
 
     // The staff ID for which availability is checked.
