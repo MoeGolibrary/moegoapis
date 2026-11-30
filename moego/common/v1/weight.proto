@@ -34,6 +34,6 @@ message Weight {
   // Default: KILOGRAM if not specified
   Unit unit = 2;
 
-  // `value` supports only whole numbers, so we recommend using `decimalValue` for fractional weights.
+  // double, The decimal value of the weight. Replaces deprecated `value` when decimal weights are needed.
   optional double decimal_value = 3;
 }

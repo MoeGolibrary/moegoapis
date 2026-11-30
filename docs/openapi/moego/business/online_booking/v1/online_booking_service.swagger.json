@@ -1572,7 +1572,7 @@
           "type": "number",
           "format": "double",
           "x-nullable": true,
-          "description": "`value` supports only whole numbers, so we recommend using `decimalValue` for fractional weights."
+          "description": "double, The decimal value of the weight. Replaces deprecated `value` when decimal weights are needed."
         }
       },
       "description": "The weight object provides a standardized way to represent and convert\nweight measurements throughout the system. It supports multiple units\nand ensures consistent weight tracking for pets, products, and other\nresources that require weight measurements.",
