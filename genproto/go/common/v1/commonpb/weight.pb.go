@@ -83,15 +83,14 @@ func (Weight_Unit) EnumDescriptor() ([]byte, []int) {
 // resources that require weight measurements.
 type Weight struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Deprecated for reads in favor of decimal_value, while existing V1 write requests continue to use value.
+	// Whole-number weight.
 	//
 	// Deprecated: Marked as deprecated in moego/common/v1/weight.proto.
 	Value uint32 `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
 	// enum(Unit), The unit of measurement.
 	// Default: KILOGRAM if not specified
 	Unit Weight_Unit `protobuf:"varint,2,opt,name=unit,proto3,enum=moego.common.v1.Weight_Unit" json:"unit,omitempty"`
-	// Weight in the specified unit, including its fractional portion when available.
-	// OpenAPI V1 populates this field in responses only.
+	// Use `decimalValue` for fractional weights (it takes precedence over the integer `value` when creating or updating a pet).
 	DecimalValue  *float64 `protobuf:"fixed64,3,opt,name=decimal_value,json=decimalValue,proto3,oneof" json:"decimal_value,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

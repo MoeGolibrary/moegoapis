@@ -1172,7 +1172,7 @@
         "value": {
           "type": "integer",
           "format": "int64",
-          "description": "Deprecated for reads in favor of decimal_value, while existing V1 write requests continue to use value."
+          "description": "Whole-number weight."
         },
         "unit": {
           "$ref": "#/definitions/WeightUnit",
@@ -1182,7 +1182,7 @@
           "type": "number",
           "format": "double",
           "x-nullable": true,
-          "description": "Weight in the specified unit, including its fractional portion when available.\nOpenAPI V1 populates this field in responses only."
+          "description": "Use `decimalValue` for fractional weights (it takes precedence over the integer `value` when creating or updating a pet)."
         }
       },
       "description": "The weight object provides a standardized way to represent and convert\nweight measurements throughout the system. It supports multiple units\nand ensures consistent weight tracking for pets, products, and other\nresources that require weight measurements.",

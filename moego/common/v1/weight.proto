@@ -27,14 +27,13 @@ message Weight {
     POUND = 2;
   }
 
-  // Deprecated for reads in favor of decimal_value, while existing V1 write requests continue to use value.
+  // Whole-number weight.
   uint32 value = 1 [deprecated = true];
 
   // enum(Unit), The unit of measurement.
   // Default: KILOGRAM if not specified
   Unit unit = 2;
 
-  // Weight in the specified unit, including its fractional portion when available.
-  // OpenAPI V1 populates this field in responses only.
+  // Use `decimalValue` for fractional weights (it takes precedence over the integer `value` when creating or updating a pet).
   optional double decimal_value = 3;
 }
