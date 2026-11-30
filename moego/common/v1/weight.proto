@@ -34,6 +34,6 @@ message Weight {
   // Default: KILOGRAM if not specified
   Unit unit = 2;
 
-  // Use `decimalValue` for fractional weights (it takes precedence over the integer `value` when creating or updating a pet).
+  // `value` supports only whole numbers, so we recommend using `decimalValue` for fractional weights.
   optional double decimal_value = 3;
 }

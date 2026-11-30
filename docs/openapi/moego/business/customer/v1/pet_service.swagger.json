@@ -1182,7 +1182,7 @@
           "type": "number",
           "format": "double",
           "x-nullable": true,
-          "description": "Use `decimalValue` for fractional weights (it takes precedence over the integer `value` when creating or updating a pet)."
+          "description": "`value` supports only whole numbers, so we recommend using `decimalValue` for fractional weights."
         }
       },
       "description": "The weight object provides a standardized way to represent and convert\nweight measurements throughout the system. It supports multiple units\nand ensures consistent weight tracking for pets, products, and other\nresources that require weight measurements.",

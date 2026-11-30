@@ -90,7 +90,7 @@ type Weight struct {
 	// enum(Unit), The unit of measurement.
 	// Default: KILOGRAM if not specified
 	Unit Weight_Unit `protobuf:"varint,2,opt,name=unit,proto3,enum=moego.common.v1.Weight_Unit" json:"unit,omitempty"`
-	// Use `decimalValue` for fractional weights (it takes precedence over the integer `value` when creating or updating a pet).
+	// `value` supports only whole numbers, so we recommend using `decimalValue` for fractional weights.
 	DecimalValue  *float64 `protobuf:"fixed64,3,opt,name=decimal_value,json=decimalValue,proto3,oneof" json:"decimal_value,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
