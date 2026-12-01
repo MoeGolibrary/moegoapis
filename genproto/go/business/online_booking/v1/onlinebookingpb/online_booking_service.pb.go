@@ -663,7 +663,9 @@ type GetBookingAvailabilityRequest_PetParam struct {
 	// May affect service duration or special requirements.
 	Breed string `protobuf:"bytes,6,opt,name=breed,proto3" json:"breed,omitempty"`
 	// Pet's current weight
-	// Used for pricing calculations and service planning. This filter accepts only the integer `value` field.
+	// Used for pricing calculations and service planning.
+	// `decimalValue` takes precedence over `value`, including when it is zero.
+	// If `decimalValue` is omitted or null, `value` is used.
 	Weight *commonpb.Weight `protobuf:"bytes,7,opt,name=weight,proto3" json:"weight,omitempty"`
 	// The staff ID for which availability is checked.
 	// Optional. Used when customer has a preferred staff member.
