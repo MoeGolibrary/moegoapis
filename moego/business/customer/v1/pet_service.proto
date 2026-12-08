@@ -49,6 +49,11 @@ service PetService {
     };
   }
 
+  // Removes the pet from the pet list. Linked appointments remain unchanged.
+  rpc DeletePet(DeletePetRequest) returns (DeletePetResponse) {
+    option (google.api.http) = {delete: "/v1/customers/{customer_id}/pets/{id}"};
+  }
+
   // Retrieves detailed information about a specific pet.
   //
   // Returns all pet data including health records, notes, and service history.
@@ -207,6 +212,18 @@ message UpdatePetRequest {
   // Optional. If not provided, current value will be retained
   repeated Pet.Vaccination vaccinations = 15;
 }
+
+// Request to delete a customer's pet.
+message DeletePetRequest {
+  // ID of the customer who owns the pet.
+  string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // ID of the pet to delete.
+  string id = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+// Empty response after the pet has been deleted.
+message DeletePetResponse {}
 
 // Request message for retrieving a specific pet.
 message GetPetRequest {
