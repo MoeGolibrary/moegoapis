@@ -96,6 +96,43 @@
           "moego.business.customer.v1.PetService"
         ]
       },
+      "delete": {
+        "summary": "Removes the pet from the pet list. Linked appointments remain unchanged.",
+        "operationId": "PetService_DeletePet",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1DeletePetResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "customerId",
+            "description": "ID of the customer who owns the pet.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "description": "ID of the pet to delete.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "moego.business.customer.v1.PetService"
+        ]
+      },
       "put": {
         "summary": "Updates an existing pet's information.",
         "description": "Modifies the details of an existing pet, including basic information,\nhealth records, and any associated notes or codes.\n\nReturns the updated Pet object with all fields populated.\nThrows NOT_FOUND if the pet ID or customer ID doesn't exist.\nThrows INVALID_ARGUMENT if provided fields are invalid.",
@@ -805,6 +842,16 @@
           "package": "github.com/MoeGolibrary/moegoapis/genproto/go/business/customer/v1/customerpb"
         },
         "type": "DeletePetCodeResponse"
+      }
+    },
+    "v1DeletePetResponse": {
+      "type": "object",
+      "description": "Empty response after the pet has been deleted.",
+      "x-go-type": {
+        "import": {
+          "package": "github.com/MoeGolibrary/moegoapis/genproto/go/business/customer/v1/customerpb"
+        },
+        "type": "DeletePetResponse"
       }
     },
     "v1ListAllPetsRequest": {
