@@ -522,6 +522,19 @@ Lists all pets across all customers in the company.
 
 ---
 
+### 9. Delete Pet (`DeletePet`)
+
+```http
+DELETE /v1/customers/{customerId}/pets/{petId}
+```
+
+Pass the ID of the customer who owns the pet and the pet ID in the URL. Send the request without a body.
+
+A successful deletion returns `200 OK` with an empty JSON object (`{}`).
+The pet no longer appears in the customer's pet list. Any linked appointments remain unchanged.
+
+---
+
 ## 🧪 6. Usage Examples
 
 ### Example 1: Create Pet
