@@ -371,6 +371,45 @@
         ]
       }
     },
+    "/v1/customers/{customerId}/pets/{id}:deactivate": {
+      "post": {
+        "summary": "Marks a pet inactive while keeping its profile and history. Upcoming appointments\nare handled the same way as when a pet is marked inactive in MoeGo.",
+        "operationId": "PetService_DeactivatePet",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1DeactivatePetResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "customerId",
+            "description": "ID of the customer who owns the pet.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "description": "ID of the pet to deactivate.",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "moego.business.customer.v1.PetService"
+        ]
+      }
+    },
     "/v1/customers/{customerId}/pets:list": {
       "post": {
         "summary": "Lists all pets belonging to a specific customer.",
@@ -832,6 +871,16 @@
           "package": "github.com/MoeGolibrary/moegoapis/genproto/go/business/customer/v1/customerpb"
         },
         "type": "CreatePetResponse"
+      }
+    },
+    "v1DeactivatePetResponse": {
+      "type": "object",
+      "description": "Empty response after the pet has been deactivated.",
+      "x-go-type": {
+        "import": {
+          "package": "github.com/MoeGolibrary/moegoapis/genproto/go/business/customer/v1/customerpb"
+        },
+        "type": "DeactivatePetResponse"
       }
     },
     "v1DeletePetCodeResponse": {

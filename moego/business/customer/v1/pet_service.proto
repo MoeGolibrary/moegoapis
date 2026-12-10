@@ -54,6 +54,12 @@ service PetService {
     option (google.api.http) = {delete: "/v1/customers/{customer_id}/pets/{id}"};
   }
 
+  // Marks a pet inactive while keeping its profile and history. Upcoming appointments
+  // are handled the same way as when a pet is marked inactive in MoeGo.
+  rpc DeactivatePet(DeactivatePetRequest) returns (DeactivatePetResponse) {
+    option (google.api.http) = {post: "/v1/customers/{customer_id}/pets/{id}:deactivate"};
+  }
+
   // Retrieves detailed information about a specific pet.
   //
   // Returns all pet data including health records, notes, and service history.
@@ -224,6 +230,18 @@ message DeletePetRequest {
 
 // Empty response after the pet has been deleted.
 message DeletePetResponse {}
+
+// Request to deactivate a customer's pet.
+message DeactivatePetRequest {
+  // ID of the customer who owns the pet.
+  string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // ID of the pet to deactivate.
+  string id = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+// Empty response after the pet has been deactivated.
+message DeactivatePetResponse {}
 
 // Request message for retrieving a specific pet.
 message GetPetRequest {
