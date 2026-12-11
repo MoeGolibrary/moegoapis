@@ -373,7 +373,8 @@
     },
     "/v1/customers/{customerId}/pets/{id}:deactivate": {
       "post": {
-        "summary": "Marks a pet inactive while keeping its profile and history. Upcoming appointments\nare handled the same way as when a pet is marked inactive in MoeGo.",
+        "summary": "Marks a pet inactive while keeping its profile and history.",
+        "description": "Upcoming appointments booked only for this pet may be canceled.\nIn upcoming multi-pet appointments, this pet and its services may be removed.",
         "operationId": "PetService_DeactivatePet",
         "responses": {
           "200": {

@@ -60,8 +60,10 @@ type PetServiceClient interface {
 	UpdatePet(ctx context.Context, in *UpdatePetRequest, opts ...grpc.CallOption) (*Pet, error)
 	// Removes the pet from the pet list. Linked appointments remain unchanged.
 	DeletePet(ctx context.Context, in *DeletePetRequest, opts ...grpc.CallOption) (*DeletePetResponse, error)
-	// Marks a pet inactive while keeping its profile and history. Upcoming appointments
-	// are handled the same way as when a pet is marked inactive in MoeGo.
+	// Marks a pet inactive while keeping its profile and history.
+	//
+	// Upcoming appointments booked only for this pet may be canceled.
+	// In upcoming multi-pet appointments, this pet and its services may be removed.
 	DeactivatePet(ctx context.Context, in *DeactivatePetRequest, opts ...grpc.CallOption) (*DeactivatePetResponse, error)
 	// Retrieves detailed information about a specific pet.
 	//
@@ -249,8 +251,10 @@ type PetServiceServer interface {
 	UpdatePet(context.Context, *UpdatePetRequest) (*Pet, error)
 	// Removes the pet from the pet list. Linked appointments remain unchanged.
 	DeletePet(context.Context, *DeletePetRequest) (*DeletePetResponse, error)
-	// Marks a pet inactive while keeping its profile and history. Upcoming appointments
-	// are handled the same way as when a pet is marked inactive in MoeGo.
+	// Marks a pet inactive while keeping its profile and history.
+	//
+	// Upcoming appointments booked only for this pet may be canceled.
+	// In upcoming multi-pet appointments, this pet and its services may be removed.
 	DeactivatePet(context.Context, *DeactivatePetRequest) (*DeactivatePetResponse, error)
 	// Retrieves detailed information about a specific pet.
 	//

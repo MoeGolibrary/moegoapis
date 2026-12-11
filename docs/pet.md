@@ -538,7 +538,7 @@ The pet no longer appears in the customer's pet list. Any linked appointments re
 ### 10. Deactivate Pet (`DeactivatePet`)
 
 ```http
-POST /v1/customers/{customerId}/pets/{petId}:deactivate
+POST /v1/customers/{customerId}/pets/{id}:deactivate
 ```
 
 Pass the owner customer ID and pet ID in the URL. Send the request without a body.
