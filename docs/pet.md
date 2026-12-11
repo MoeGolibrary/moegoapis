@@ -535,6 +535,21 @@ The pet no longer appears in the customer's pet list. Any linked appointments re
 
 ---
 
+### 10. Deactivate Pet (`DeactivatePet`)
+
+```http
+POST /v1/customers/{customerId}/pets/{id}:deactivate
+```
+
+Pass the owner customer ID and pet ID in the URL. Send the request without a body.
+A successful request returns `200 OK` with `{}`. Repeating the request for a pet already marked inactive also succeeds.
+
+The pet profile and appointment history are retained. As in MoeGo, marking a pet inactive can cancel upcoming appointments for that pet alone or remove the pet and its services from upcoming appointments with multiple pets.
+
+Get Pet continues to return the pet profile. V1 represents inactive and deceased pets with the existing `PASSED_AWAY` status.
+
+---
+
 ## 🧪 6. Usage Examples
 
 ### Example 1: Create Pet

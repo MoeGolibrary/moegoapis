@@ -412,6 +412,98 @@ func (*DeletePetResponse) Descriptor() ([]byte, []int) {
 	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{4}
 }
 
+// Request to deactivate a customer's pet.
+type DeactivatePetRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID of the customer who owns the pet.
+	CustomerId string `protobuf:"bytes,1,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	// ID of the pet to deactivate.
+	Id            string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeactivatePetRequest) Reset() {
+	*x = DeactivatePetRequest{}
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeactivatePetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeactivatePetRequest) ProtoMessage() {}
+
+func (x *DeactivatePetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeactivatePetRequest.ProtoReflect.Descriptor instead.
+func (*DeactivatePetRequest) Descriptor() ([]byte, []int) {
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *DeactivatePetRequest) GetCustomerId() string {
+	if x != nil {
+		return x.CustomerId
+	}
+	return ""
+}
+
+func (x *DeactivatePetRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+// Empty response after the pet has been deactivated.
+type DeactivatePetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeactivatePetResponse) Reset() {
+	*x = DeactivatePetResponse{}
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeactivatePetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeactivatePetResponse) ProtoMessage() {}
+
+func (x *DeactivatePetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeactivatePetResponse.ProtoReflect.Descriptor instead.
+func (*DeactivatePetResponse) Descriptor() ([]byte, []int) {
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{6}
+}
+
 // Request message for retrieving a specific pet.
 type GetPetRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -427,7 +519,7 @@ type GetPetRequest struct {
 
 func (x *GetPetRequest) Reset() {
 	*x = GetPetRequest{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[5]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -439,7 +531,7 @@ func (x *GetPetRequest) String() string {
 func (*GetPetRequest) ProtoMessage() {}
 
 func (x *GetPetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[5]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -452,7 +544,7 @@ func (x *GetPetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPetRequest.ProtoReflect.Descriptor instead.
 func (*GetPetRequest) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{5}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetPetRequest) GetCustomerId() string {
@@ -481,7 +573,7 @@ type ListPetsRequest struct {
 
 func (x *ListPetsRequest) Reset() {
 	*x = ListPetsRequest{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[6]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -493,7 +585,7 @@ func (x *ListPetsRequest) String() string {
 func (*ListPetsRequest) ProtoMessage() {}
 
 func (x *ListPetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[6]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -506,7 +598,7 @@ func (x *ListPetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPetsRequest.ProtoReflect.Descriptor instead.
 func (*ListPetsRequest) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{6}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListPetsRequest) GetCustomerId() string {
@@ -528,7 +620,7 @@ type ListPetsResponse struct {
 
 func (x *ListPetsResponse) Reset() {
 	*x = ListPetsResponse{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[7]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -540,7 +632,7 @@ func (x *ListPetsResponse) String() string {
 func (*ListPetsResponse) ProtoMessage() {}
 
 func (x *ListPetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[7]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -553,7 +645,7 @@ func (x *ListPetsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPetsResponse.ProtoReflect.Descriptor instead.
 func (*ListPetsResponse) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{7}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListPetsResponse) GetPets() []*Pet {
@@ -581,7 +673,7 @@ type AppendPetCodesRequest struct {
 
 func (x *AppendPetCodesRequest) Reset() {
 	*x = AppendPetCodesRequest{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[8]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -593,7 +685,7 @@ func (x *AppendPetCodesRequest) String() string {
 func (*AppendPetCodesRequest) ProtoMessage() {}
 
 func (x *AppendPetCodesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[8]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -606,7 +698,7 @@ func (x *AppendPetCodesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppendPetCodesRequest.ProtoReflect.Descriptor instead.
 func (*AppendPetCodesRequest) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{8}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *AppendPetCodesRequest) GetCustomerId() string {
@@ -642,7 +734,7 @@ type AppendPetCodesResponse struct {
 
 func (x *AppendPetCodesResponse) Reset() {
 	*x = AppendPetCodesResponse{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[9]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -654,7 +746,7 @@ func (x *AppendPetCodesResponse) String() string {
 func (*AppendPetCodesResponse) ProtoMessage() {}
 
 func (x *AppendPetCodesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[9]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -667,7 +759,7 @@ func (x *AppendPetCodesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppendPetCodesResponse.ProtoReflect.Descriptor instead.
 func (*AppendPetCodesResponse) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{9}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *AppendPetCodesResponse) GetCodes() []*settingpb.PetCode {
@@ -695,7 +787,7 @@ type DeletePetCodeRequest struct {
 
 func (x *DeletePetCodeRequest) Reset() {
 	*x = DeletePetCodeRequest{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[10]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -707,7 +799,7 @@ func (x *DeletePetCodeRequest) String() string {
 func (*DeletePetCodeRequest) ProtoMessage() {}
 
 func (x *DeletePetCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[10]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -720,7 +812,7 @@ func (x *DeletePetCodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePetCodeRequest.ProtoReflect.Descriptor instead.
 func (*DeletePetCodeRequest) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{10}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *DeletePetCodeRequest) GetCustomerId() string {
@@ -753,7 +845,7 @@ type DeletePetCodeResponse struct {
 
 func (x *DeletePetCodeResponse) Reset() {
 	*x = DeletePetCodeResponse{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[11]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -765,7 +857,7 @@ func (x *DeletePetCodeResponse) String() string {
 func (*DeletePetCodeResponse) ProtoMessage() {}
 
 func (x *DeletePetCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[11]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -778,7 +870,7 @@ func (x *DeletePetCodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePetCodeResponse.ProtoReflect.Descriptor instead.
 func (*DeletePetCodeResponse) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{11}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{13}
 }
 
 // Request message for adding notes to a pet's profile.
@@ -799,7 +891,7 @@ type AppendPetNotesRequest struct {
 
 func (x *AppendPetNotesRequest) Reset() {
 	*x = AppendPetNotesRequest{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[12]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -811,7 +903,7 @@ func (x *AppendPetNotesRequest) String() string {
 func (*AppendPetNotesRequest) ProtoMessage() {}
 
 func (x *AppendPetNotesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[12]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -824,7 +916,7 @@ func (x *AppendPetNotesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppendPetNotesRequest.ProtoReflect.Descriptor instead.
 func (*AppendPetNotesRequest) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{12}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AppendPetNotesRequest) GetCustomerId() string {
@@ -860,7 +952,7 @@ type AppendPetNotesResponse struct {
 
 func (x *AppendPetNotesResponse) Reset() {
 	*x = AppendPetNotesResponse{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[13]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -872,7 +964,7 @@ func (x *AppendPetNotesResponse) String() string {
 func (*AppendPetNotesResponse) ProtoMessage() {}
 
 func (x *AppendPetNotesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[13]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -885,7 +977,7 @@ func (x *AppendPetNotesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppendPetNotesResponse.ProtoReflect.Descriptor instead.
 func (*AppendPetNotesResponse) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{13}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AppendPetNotesResponse) GetNotes() []*Pet_Note {
@@ -913,7 +1005,7 @@ type ListPetNotesRequest struct {
 
 func (x *ListPetNotesRequest) Reset() {
 	*x = ListPetNotesRequest{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[14]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -925,7 +1017,7 @@ func (x *ListPetNotesRequest) String() string {
 func (*ListPetNotesRequest) ProtoMessage() {}
 
 func (x *ListPetNotesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[14]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -938,7 +1030,7 @@ func (x *ListPetNotesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPetNotesRequest.ProtoReflect.Descriptor instead.
 func (*ListPetNotesRequest) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{14}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListPetNotesRequest) GetPagination() *commonpb.Pagination {
@@ -977,7 +1069,7 @@ type ListPetNotesResponse struct {
 
 func (x *ListPetNotesResponse) Reset() {
 	*x = ListPetNotesResponse{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[15]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -989,7 +1081,7 @@ func (x *ListPetNotesResponse) String() string {
 func (*ListPetNotesResponse) ProtoMessage() {}
 
 func (x *ListPetNotesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[15]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1002,7 +1094,7 @@ func (x *ListPetNotesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPetNotesResponse.ProtoReflect.Descriptor instead.
 func (*ListPetNotesResponse) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{15}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ListPetNotesResponse) GetNextPageToken() string {
@@ -1036,7 +1128,7 @@ type ListAllPetsRequest struct {
 
 func (x *ListAllPetsRequest) Reset() {
 	*x = ListAllPetsRequest{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[16]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1048,7 +1140,7 @@ func (x *ListAllPetsRequest) String() string {
 func (*ListAllPetsRequest) ProtoMessage() {}
 
 func (x *ListAllPetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[16]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1061,7 +1153,7 @@ func (x *ListAllPetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAllPetsRequest.ProtoReflect.Descriptor instead.
 func (*ListAllPetsRequest) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{16}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ListAllPetsRequest) GetPagination() *commonpb.Pagination {
@@ -1100,7 +1192,7 @@ type ListAllPetsResponse struct {
 
 func (x *ListAllPetsResponse) Reset() {
 	*x = ListAllPetsResponse{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[17]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1112,7 +1204,7 @@ func (x *ListAllPetsResponse) String() string {
 func (*ListAllPetsResponse) ProtoMessage() {}
 
 func (x *ListAllPetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[17]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1125,7 +1217,7 @@ func (x *ListAllPetsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAllPetsResponse.ProtoReflect.Descriptor instead.
 func (*ListAllPetsResponse) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{17}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ListAllPetsResponse) GetNextPageToken() string {
@@ -1157,7 +1249,7 @@ type ListAllPetsRequest_Filter struct {
 
 func (x *ListAllPetsRequest_Filter) Reset() {
 	*x = ListAllPetsRequest_Filter{}
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[18]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1169,7 +1261,7 @@ func (x *ListAllPetsRequest_Filter) String() string {
 func (*ListAllPetsRequest_Filter) ProtoMessage() {}
 
 func (x *ListAllPetsRequest_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[18]
+	mi := &file_moego_business_customer_v1_pet_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1182,7 +1274,7 @@ func (x *ListAllPetsRequest_Filter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAllPetsRequest_Filter.ProtoReflect.Descriptor instead.
 func (*ListAllPetsRequest_Filter) Descriptor() ([]byte, []int) {
-	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{16, 0}
+	return file_moego_business_customer_v1_pet_service_proto_rawDescGZIP(), []int{18, 0}
 }
 
 func (x *ListAllPetsRequest_Filter) GetCustomerIds() []string {
@@ -1245,7 +1337,12 @@ const file_moego_business_customer_v1_pet_service_proto_rawDesc = "" +
 	"\vcustomer_id\x18\x01 \x01(\tB\x03\xe0A\x02R\n" +
 	"customerId\x12\x13\n" +
 	"\x02id\x18\x02 \x01(\tB\x03\xe0A\x02R\x02id\"\x13\n" +
-	"\x11DeletePetResponse\"J\n" +
+	"\x11DeletePetResponse\"Q\n" +
+	"\x14DeactivatePetRequest\x12$\n" +
+	"\vcustomer_id\x18\x01 \x01(\tB\x03\xe0A\x02R\n" +
+	"customerId\x12\x13\n" +
+	"\x02id\x18\x02 \x01(\tB\x03\xe0A\x02R\x02id\"\x17\n" +
+	"\x15DeactivatePetResponse\"J\n" +
 	"\rGetPetRequest\x12$\n" +
 	"\vcustomer_id\x18\x01 \x01(\tB\x03\xe0A\x02R\n" +
 	"customerId\x12\x13\n" +
@@ -1298,12 +1395,13 @@ const file_moego_business_customer_v1_pet_service_proto_rawDesc = "" +
 	"\x11last_updated_time\x18\x02 \x01(\v2\x15.google.type.IntervalB\x03\xe0A\x01R\x0flastUpdatedTime\"r\n" +
 	"\x13ListAllPetsResponse\x12&\n" +
 	"\x0fnext_page_token\x18\x01 \x01(\tR\rnextPageToken\x123\n" +
-	"\x04pets\x18\x02 \x03(\v2\x1f.moego.business.customer.v1.PetR\x04pets2\xc7\f\n" +
+	"\x04pets\x18\x02 \x03(\v2\x1f.moego.business.customer.v1.PetR\x04pets2\xf8\r\n" +
 	"\n" +
 	"PetService\x12\x95\x01\n" +
 	"\tCreatePet\x12,.moego.business.customer.v1.CreatePetRequest\x1a-.moego.business.customer.v1.CreatePetResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /v1/customers/{customer_id}/pets\x12\x8c\x01\n" +
 	"\tUpdatePet\x12,.moego.business.customer.v1.UpdatePetRequest\x1a\x1f.moego.business.customer.v1.Pet\"0\x82\xd3\xe4\x93\x02*:\x01*\x1a%/v1/customers/{customer_id}/pets/{id}\x12\x97\x01\n" +
-	"\tDeletePet\x12,.moego.business.customer.v1.DeletePetRequest\x1a-.moego.business.customer.v1.DeletePetResponse\"-\x82\xd3\xe4\x93\x02'*%/v1/customers/{customer_id}/pets/{id}\x12\x83\x01\n" +
+	"\tDeletePet\x12,.moego.business.customer.v1.DeletePetRequest\x1a-.moego.business.customer.v1.DeletePetResponse\"-\x82\xd3\xe4\x93\x02'*%/v1/customers/{customer_id}/pets/{id}\x12\xae\x01\n" +
+	"\rDeactivatePet\x120.moego.business.customer.v1.DeactivatePetRequest\x1a1.moego.business.customer.v1.DeactivatePetResponse\"8\x82\xd3\xe4\x93\x022\"0/v1/customers/{customer_id}/pets/{id}:deactivate\x12\x83\x01\n" +
 	"\x06GetPet\x12).moego.business.customer.v1.GetPetRequest\x1a\x1f.moego.business.customer.v1.Pet\"-\x82\xd3\xe4\x93\x02'\x12%/v1/customers/{customer_id}/pets/{id}\x12\x97\x01\n" +
 	"\bListPets\x12+.moego.business.customer.v1.ListPetsRequest\x1a,.moego.business.customer.v1.ListPetsResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/v1/customers/{customer_id}/pets:list\x12\xaf\x01\n" +
 	"\x0eAppendPetCodes\x121.moego.business.customer.v1.AppendPetCodesRequest\x1a2.moego.business.customer.v1.AppendPetCodesResponse\"6\x82\xd3\xe4\x93\x020:\x01*\"+/v1/customers/{customer_id}/pets/{id}/codes\x12\xb7\x01\n" +
@@ -1325,82 +1423,86 @@ func file_moego_business_customer_v1_pet_service_proto_rawDescGZIP() []byte {
 	return file_moego_business_customer_v1_pet_service_proto_rawDescData
 }
 
-var file_moego_business_customer_v1_pet_service_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_moego_business_customer_v1_pet_service_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_moego_business_customer_v1_pet_service_proto_goTypes = []any{
 	(*CreatePetRequest)(nil),          // 0: moego.business.customer.v1.CreatePetRequest
 	(*CreatePetResponse)(nil),         // 1: moego.business.customer.v1.CreatePetResponse
 	(*UpdatePetRequest)(nil),          // 2: moego.business.customer.v1.UpdatePetRequest
 	(*DeletePetRequest)(nil),          // 3: moego.business.customer.v1.DeletePetRequest
 	(*DeletePetResponse)(nil),         // 4: moego.business.customer.v1.DeletePetResponse
-	(*GetPetRequest)(nil),             // 5: moego.business.customer.v1.GetPetRequest
-	(*ListPetsRequest)(nil),           // 6: moego.business.customer.v1.ListPetsRequest
-	(*ListPetsResponse)(nil),          // 7: moego.business.customer.v1.ListPetsResponse
-	(*AppendPetCodesRequest)(nil),     // 8: moego.business.customer.v1.AppendPetCodesRequest
-	(*AppendPetCodesResponse)(nil),    // 9: moego.business.customer.v1.AppendPetCodesResponse
-	(*DeletePetCodeRequest)(nil),      // 10: moego.business.customer.v1.DeletePetCodeRequest
-	(*DeletePetCodeResponse)(nil),     // 11: moego.business.customer.v1.DeletePetCodeResponse
-	(*AppendPetNotesRequest)(nil),     // 12: moego.business.customer.v1.AppendPetNotesRequest
-	(*AppendPetNotesResponse)(nil),    // 13: moego.business.customer.v1.AppendPetNotesResponse
-	(*ListPetNotesRequest)(nil),       // 14: moego.business.customer.v1.ListPetNotesRequest
-	(*ListPetNotesResponse)(nil),      // 15: moego.business.customer.v1.ListPetNotesResponse
-	(*ListAllPetsRequest)(nil),        // 16: moego.business.customer.v1.ListAllPetsRequest
-	(*ListAllPetsResponse)(nil),       // 17: moego.business.customer.v1.ListAllPetsResponse
-	(*ListAllPetsRequest_Filter)(nil), // 18: moego.business.customer.v1.ListAllPetsRequest.Filter
-	(*Pet)(nil),                       // 19: moego.business.customer.v1.Pet
-	(*date.Date)(nil),                 // 20: google.type.Date
-	(Pet_Type)(0),                     // 21: moego.business.customer.v1.Pet.Type
-	(Pet_Gender)(0),                   // 22: moego.business.customer.v1.Pet.Gender
-	(*commonpb.Weight)(nil),           // 23: moego.common.v1.Weight
-	(*Pet_Vet)(nil),                   // 24: moego.business.customer.v1.Pet.Vet
-	(Pet_EvaluationStatus)(0),         // 25: moego.business.customer.v1.Pet.EvaluationStatus
-	(*Pet_Vaccination)(nil),           // 26: moego.business.customer.v1.Pet.Vaccination
-	(*settingpb.PetCode)(nil),         // 27: moego.business.setting.v1.PetCode
-	(*Pet_Note)(nil),                  // 28: moego.business.customer.v1.Pet.Note
-	(*commonpb.Pagination)(nil),       // 29: moego.common.v1.Pagination
-	(*interval.Interval)(nil),         // 30: google.type.Interval
+	(*DeactivatePetRequest)(nil),      // 5: moego.business.customer.v1.DeactivatePetRequest
+	(*DeactivatePetResponse)(nil),     // 6: moego.business.customer.v1.DeactivatePetResponse
+	(*GetPetRequest)(nil),             // 7: moego.business.customer.v1.GetPetRequest
+	(*ListPetsRequest)(nil),           // 8: moego.business.customer.v1.ListPetsRequest
+	(*ListPetsResponse)(nil),          // 9: moego.business.customer.v1.ListPetsResponse
+	(*AppendPetCodesRequest)(nil),     // 10: moego.business.customer.v1.AppendPetCodesRequest
+	(*AppendPetCodesResponse)(nil),    // 11: moego.business.customer.v1.AppendPetCodesResponse
+	(*DeletePetCodeRequest)(nil),      // 12: moego.business.customer.v1.DeletePetCodeRequest
+	(*DeletePetCodeResponse)(nil),     // 13: moego.business.customer.v1.DeletePetCodeResponse
+	(*AppendPetNotesRequest)(nil),     // 14: moego.business.customer.v1.AppendPetNotesRequest
+	(*AppendPetNotesResponse)(nil),    // 15: moego.business.customer.v1.AppendPetNotesResponse
+	(*ListPetNotesRequest)(nil),       // 16: moego.business.customer.v1.ListPetNotesRequest
+	(*ListPetNotesResponse)(nil),      // 17: moego.business.customer.v1.ListPetNotesResponse
+	(*ListAllPetsRequest)(nil),        // 18: moego.business.customer.v1.ListAllPetsRequest
+	(*ListAllPetsResponse)(nil),       // 19: moego.business.customer.v1.ListAllPetsResponse
+	(*ListAllPetsRequest_Filter)(nil), // 20: moego.business.customer.v1.ListAllPetsRequest.Filter
+	(*Pet)(nil),                       // 21: moego.business.customer.v1.Pet
+	(*date.Date)(nil),                 // 22: google.type.Date
+	(Pet_Type)(0),                     // 23: moego.business.customer.v1.Pet.Type
+	(Pet_Gender)(0),                   // 24: moego.business.customer.v1.Pet.Gender
+	(*commonpb.Weight)(nil),           // 25: moego.common.v1.Weight
+	(*Pet_Vet)(nil),                   // 26: moego.business.customer.v1.Pet.Vet
+	(Pet_EvaluationStatus)(0),         // 27: moego.business.customer.v1.Pet.EvaluationStatus
+	(*Pet_Vaccination)(nil),           // 28: moego.business.customer.v1.Pet.Vaccination
+	(*settingpb.PetCode)(nil),         // 29: moego.business.setting.v1.PetCode
+	(*Pet_Note)(nil),                  // 30: moego.business.customer.v1.Pet.Note
+	(*commonpb.Pagination)(nil),       // 31: moego.common.v1.Pagination
+	(*interval.Interval)(nil),         // 32: google.type.Interval
 }
 var file_moego_business_customer_v1_pet_service_proto_depIdxs = []int32{
-	19, // 0: moego.business.customer.v1.CreatePetRequest.pet:type_name -> moego.business.customer.v1.Pet
-	19, // 1: moego.business.customer.v1.CreatePetResponse.pet:type_name -> moego.business.customer.v1.Pet
-	20, // 2: moego.business.customer.v1.UpdatePetRequest.birthday:type_name -> google.type.Date
-	21, // 3: moego.business.customer.v1.UpdatePetRequest.type:type_name -> moego.business.customer.v1.Pet.Type
-	22, // 4: moego.business.customer.v1.UpdatePetRequest.gender:type_name -> moego.business.customer.v1.Pet.Gender
-	23, // 5: moego.business.customer.v1.UpdatePetRequest.weight:type_name -> moego.common.v1.Weight
-	24, // 6: moego.business.customer.v1.UpdatePetRequest.vet:type_name -> moego.business.customer.v1.Pet.Vet
-	25, // 7: moego.business.customer.v1.UpdatePetRequest.evaluation_status:type_name -> moego.business.customer.v1.Pet.EvaluationStatus
-	26, // 8: moego.business.customer.v1.UpdatePetRequest.vaccinations:type_name -> moego.business.customer.v1.Pet.Vaccination
-	19, // 9: moego.business.customer.v1.ListPetsResponse.pets:type_name -> moego.business.customer.v1.Pet
-	27, // 10: moego.business.customer.v1.AppendPetCodesResponse.codes:type_name -> moego.business.setting.v1.PetCode
-	28, // 11: moego.business.customer.v1.AppendPetNotesRequest.notes:type_name -> moego.business.customer.v1.Pet.Note
-	28, // 12: moego.business.customer.v1.AppendPetNotesResponse.notes:type_name -> moego.business.customer.v1.Pet.Note
-	29, // 13: moego.business.customer.v1.ListPetNotesRequest.pagination:type_name -> moego.common.v1.Pagination
-	28, // 14: moego.business.customer.v1.ListPetNotesResponse.notes:type_name -> moego.business.customer.v1.Pet.Note
-	29, // 15: moego.business.customer.v1.ListAllPetsRequest.pagination:type_name -> moego.common.v1.Pagination
-	18, // 16: moego.business.customer.v1.ListAllPetsRequest.filter:type_name -> moego.business.customer.v1.ListAllPetsRequest.Filter
-	19, // 17: moego.business.customer.v1.ListAllPetsResponse.pets:type_name -> moego.business.customer.v1.Pet
-	30, // 18: moego.business.customer.v1.ListAllPetsRequest.Filter.last_updated_time:type_name -> google.type.Interval
+	21, // 0: moego.business.customer.v1.CreatePetRequest.pet:type_name -> moego.business.customer.v1.Pet
+	21, // 1: moego.business.customer.v1.CreatePetResponse.pet:type_name -> moego.business.customer.v1.Pet
+	22, // 2: moego.business.customer.v1.UpdatePetRequest.birthday:type_name -> google.type.Date
+	23, // 3: moego.business.customer.v1.UpdatePetRequest.type:type_name -> moego.business.customer.v1.Pet.Type
+	24, // 4: moego.business.customer.v1.UpdatePetRequest.gender:type_name -> moego.business.customer.v1.Pet.Gender
+	25, // 5: moego.business.customer.v1.UpdatePetRequest.weight:type_name -> moego.common.v1.Weight
+	26, // 6: moego.business.customer.v1.UpdatePetRequest.vet:type_name -> moego.business.customer.v1.Pet.Vet
+	27, // 7: moego.business.customer.v1.UpdatePetRequest.evaluation_status:type_name -> moego.business.customer.v1.Pet.EvaluationStatus
+	28, // 8: moego.business.customer.v1.UpdatePetRequest.vaccinations:type_name -> moego.business.customer.v1.Pet.Vaccination
+	21, // 9: moego.business.customer.v1.ListPetsResponse.pets:type_name -> moego.business.customer.v1.Pet
+	29, // 10: moego.business.customer.v1.AppendPetCodesResponse.codes:type_name -> moego.business.setting.v1.PetCode
+	30, // 11: moego.business.customer.v1.AppendPetNotesRequest.notes:type_name -> moego.business.customer.v1.Pet.Note
+	30, // 12: moego.business.customer.v1.AppendPetNotesResponse.notes:type_name -> moego.business.customer.v1.Pet.Note
+	31, // 13: moego.business.customer.v1.ListPetNotesRequest.pagination:type_name -> moego.common.v1.Pagination
+	30, // 14: moego.business.customer.v1.ListPetNotesResponse.notes:type_name -> moego.business.customer.v1.Pet.Note
+	31, // 15: moego.business.customer.v1.ListAllPetsRequest.pagination:type_name -> moego.common.v1.Pagination
+	20, // 16: moego.business.customer.v1.ListAllPetsRequest.filter:type_name -> moego.business.customer.v1.ListAllPetsRequest.Filter
+	21, // 17: moego.business.customer.v1.ListAllPetsResponse.pets:type_name -> moego.business.customer.v1.Pet
+	32, // 18: moego.business.customer.v1.ListAllPetsRequest.Filter.last_updated_time:type_name -> google.type.Interval
 	0,  // 19: moego.business.customer.v1.PetService.CreatePet:input_type -> moego.business.customer.v1.CreatePetRequest
 	2,  // 20: moego.business.customer.v1.PetService.UpdatePet:input_type -> moego.business.customer.v1.UpdatePetRequest
 	3,  // 21: moego.business.customer.v1.PetService.DeletePet:input_type -> moego.business.customer.v1.DeletePetRequest
-	5,  // 22: moego.business.customer.v1.PetService.GetPet:input_type -> moego.business.customer.v1.GetPetRequest
-	6,  // 23: moego.business.customer.v1.PetService.ListPets:input_type -> moego.business.customer.v1.ListPetsRequest
-	8,  // 24: moego.business.customer.v1.PetService.AppendPetCodes:input_type -> moego.business.customer.v1.AppendPetCodesRequest
-	10, // 25: moego.business.customer.v1.PetService.DeletePetCode:input_type -> moego.business.customer.v1.DeletePetCodeRequest
-	12, // 26: moego.business.customer.v1.PetService.AppendPetNotes:input_type -> moego.business.customer.v1.AppendPetNotesRequest
-	14, // 27: moego.business.customer.v1.PetService.ListPetNotes:input_type -> moego.business.customer.v1.ListPetNotesRequest
-	16, // 28: moego.business.customer.v1.PetService.ListAllPets:input_type -> moego.business.customer.v1.ListAllPetsRequest
-	1,  // 29: moego.business.customer.v1.PetService.CreatePet:output_type -> moego.business.customer.v1.CreatePetResponse
-	19, // 30: moego.business.customer.v1.PetService.UpdatePet:output_type -> moego.business.customer.v1.Pet
-	4,  // 31: moego.business.customer.v1.PetService.DeletePet:output_type -> moego.business.customer.v1.DeletePetResponse
-	19, // 32: moego.business.customer.v1.PetService.GetPet:output_type -> moego.business.customer.v1.Pet
-	7,  // 33: moego.business.customer.v1.PetService.ListPets:output_type -> moego.business.customer.v1.ListPetsResponse
-	9,  // 34: moego.business.customer.v1.PetService.AppendPetCodes:output_type -> moego.business.customer.v1.AppendPetCodesResponse
-	11, // 35: moego.business.customer.v1.PetService.DeletePetCode:output_type -> moego.business.customer.v1.DeletePetCodeResponse
-	13, // 36: moego.business.customer.v1.PetService.AppendPetNotes:output_type -> moego.business.customer.v1.AppendPetNotesResponse
-	15, // 37: moego.business.customer.v1.PetService.ListPetNotes:output_type -> moego.business.customer.v1.ListPetNotesResponse
-	17, // 38: moego.business.customer.v1.PetService.ListAllPets:output_type -> moego.business.customer.v1.ListAllPetsResponse
-	29, // [29:39] is the sub-list for method output_type
-	19, // [19:29] is the sub-list for method input_type
+	5,  // 22: moego.business.customer.v1.PetService.DeactivatePet:input_type -> moego.business.customer.v1.DeactivatePetRequest
+	7,  // 23: moego.business.customer.v1.PetService.GetPet:input_type -> moego.business.customer.v1.GetPetRequest
+	8,  // 24: moego.business.customer.v1.PetService.ListPets:input_type -> moego.business.customer.v1.ListPetsRequest
+	10, // 25: moego.business.customer.v1.PetService.AppendPetCodes:input_type -> moego.business.customer.v1.AppendPetCodesRequest
+	12, // 26: moego.business.customer.v1.PetService.DeletePetCode:input_type -> moego.business.customer.v1.DeletePetCodeRequest
+	14, // 27: moego.business.customer.v1.PetService.AppendPetNotes:input_type -> moego.business.customer.v1.AppendPetNotesRequest
+	16, // 28: moego.business.customer.v1.PetService.ListPetNotes:input_type -> moego.business.customer.v1.ListPetNotesRequest
+	18, // 29: moego.business.customer.v1.PetService.ListAllPets:input_type -> moego.business.customer.v1.ListAllPetsRequest
+	1,  // 30: moego.business.customer.v1.PetService.CreatePet:output_type -> moego.business.customer.v1.CreatePetResponse
+	21, // 31: moego.business.customer.v1.PetService.UpdatePet:output_type -> moego.business.customer.v1.Pet
+	4,  // 32: moego.business.customer.v1.PetService.DeletePet:output_type -> moego.business.customer.v1.DeletePetResponse
+	6,  // 33: moego.business.customer.v1.PetService.DeactivatePet:output_type -> moego.business.customer.v1.DeactivatePetResponse
+	21, // 34: moego.business.customer.v1.PetService.GetPet:output_type -> moego.business.customer.v1.Pet
+	9,  // 35: moego.business.customer.v1.PetService.ListPets:output_type -> moego.business.customer.v1.ListPetsResponse
+	11, // 36: moego.business.customer.v1.PetService.AppendPetCodes:output_type -> moego.business.customer.v1.AppendPetCodesResponse
+	13, // 37: moego.business.customer.v1.PetService.DeletePetCode:output_type -> moego.business.customer.v1.DeletePetCodeResponse
+	15, // 38: moego.business.customer.v1.PetService.AppendPetNotes:output_type -> moego.business.customer.v1.AppendPetNotesResponse
+	17, // 39: moego.business.customer.v1.PetService.ListPetNotes:output_type -> moego.business.customer.v1.ListPetNotesResponse
+	19, // 40: moego.business.customer.v1.PetService.ListAllPets:output_type -> moego.business.customer.v1.ListAllPetsResponse
+	30, // [30:41] is the sub-list for method output_type
+	19, // [19:30] is the sub-list for method input_type
 	19, // [19:19] is the sub-list for extension type_name
 	19, // [19:19] is the sub-list for extension extendee
 	0,  // [0:19] is the sub-list for field type_name
@@ -1419,7 +1521,7 @@ func file_moego_business_customer_v1_pet_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_moego_business_customer_v1_pet_service_proto_rawDesc), len(file_moego_business_customer_v1_pet_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   19,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -22,6 +22,7 @@ const (
 	PetService_CreatePet_FullMethodName      = "/moego.business.customer.v1.PetService/CreatePet"
 	PetService_UpdatePet_FullMethodName      = "/moego.business.customer.v1.PetService/UpdatePet"
 	PetService_DeletePet_FullMethodName      = "/moego.business.customer.v1.PetService/DeletePet"
+	PetService_DeactivatePet_FullMethodName  = "/moego.business.customer.v1.PetService/DeactivatePet"
 	PetService_GetPet_FullMethodName         = "/moego.business.customer.v1.PetService/GetPet"
 	PetService_ListPets_FullMethodName       = "/moego.business.customer.v1.PetService/ListPets"
 	PetService_AppendPetCodes_FullMethodName = "/moego.business.customer.v1.PetService/AppendPetCodes"
@@ -59,6 +60,11 @@ type PetServiceClient interface {
 	UpdatePet(ctx context.Context, in *UpdatePetRequest, opts ...grpc.CallOption) (*Pet, error)
 	// Removes the pet from the pet list. Linked appointments remain unchanged.
 	DeletePet(ctx context.Context, in *DeletePetRequest, opts ...grpc.CallOption) (*DeletePetResponse, error)
+	// Marks a pet inactive while keeping its profile and history.
+	//
+	// Upcoming appointments booked only for this pet may be canceled.
+	// In upcoming multi-pet appointments, this pet and its services may be removed.
+	DeactivatePet(ctx context.Context, in *DeactivatePetRequest, opts ...grpc.CallOption) (*DeactivatePetResponse, error)
 	// Retrieves detailed information about a specific pet.
 	//
 	// Returns all pet data including health records, notes, and service history.
@@ -131,6 +137,16 @@ func (c *petServiceClient) DeletePet(ctx context.Context, in *DeletePetRequest, 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeletePetResponse)
 	err := c.cc.Invoke(ctx, PetService_DeletePet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *petServiceClient) DeactivatePet(ctx context.Context, in *DeactivatePetRequest, opts ...grpc.CallOption) (*DeactivatePetResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeactivatePetResponse)
+	err := c.cc.Invoke(ctx, PetService_DeactivatePet_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -235,6 +251,11 @@ type PetServiceServer interface {
 	UpdatePet(context.Context, *UpdatePetRequest) (*Pet, error)
 	// Removes the pet from the pet list. Linked appointments remain unchanged.
 	DeletePet(context.Context, *DeletePetRequest) (*DeletePetResponse, error)
+	// Marks a pet inactive while keeping its profile and history.
+	//
+	// Upcoming appointments booked only for this pet may be canceled.
+	// In upcoming multi-pet appointments, this pet and its services may be removed.
+	DeactivatePet(context.Context, *DeactivatePetRequest) (*DeactivatePetResponse, error)
 	// Retrieves detailed information about a specific pet.
 	//
 	// Returns all pet data including health records, notes, and service history.
@@ -291,6 +312,9 @@ func (UnimplementedPetServiceServer) UpdatePet(context.Context, *UpdatePetReques
 }
 func (UnimplementedPetServiceServer) DeletePet(context.Context, *DeletePetRequest) (*DeletePetResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeletePet not implemented")
+}
+func (UnimplementedPetServiceServer) DeactivatePet(context.Context, *DeactivatePetRequest) (*DeactivatePetResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeactivatePet not implemented")
 }
 func (UnimplementedPetServiceServer) GetPet(context.Context, *GetPetRequest) (*Pet, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPet not implemented")
@@ -384,6 +408,24 @@ func _PetService_DeletePet_Handler(srv interface{}, ctx context.Context, dec fun
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(PetServiceServer).DeletePet(ctx, req.(*DeletePetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PetService_DeactivatePet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeactivatePetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PetServiceServer).DeactivatePet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PetService_DeactivatePet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PetServiceServer).DeactivatePet(ctx, req.(*DeactivatePetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -532,6 +574,10 @@ var PetService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeletePet",
 			Handler:    _PetService_DeletePet_Handler,
+		},
+		{
+			MethodName: "DeactivatePet",
+			Handler:    _PetService_DeactivatePet_Handler,
 		},
 		{
 			MethodName: "GetPet",
